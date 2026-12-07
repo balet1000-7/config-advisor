@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: config_dss
+      POSTGRES_USER: advisor
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advisor -d config_dss"]
+      interval: 10s
+      retries: 5
+
+  advisor-1:
+    build: .
+    environment: {INSTANCE_ID: advisor-1, API_PORT: "8080"}
+    depends_on: {db: {condition: service_healthy}}
+
+  advisor-2:
+    build: .
+    environment: {INSTANCE_ID: advisor-2, API_PORT: "8080"}
+    depends_on: {db: {condition: service_healthy}}
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80"]
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [advisor-1, advisor-2]
+
+secrets:
+  db_password:
+    file: ./deploy/db_password.txt
+
+volumes:
+  pgdata:

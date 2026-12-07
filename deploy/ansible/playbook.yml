@@ -1,0 +1,38 @@
+---
+- name: Подготовка узла СППР ConfigAdvisor
+  hosts: advisor_servers
+  become: true
+  vars:
+    app_dir: /opt/config-advisor
+  tasks:
+    - name: Установка Docker и плагина Compose
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2]
+        state: present
+        update_cache: true
+
+    - name: Создание каталогов приложения и журналов
+      ansible.builtin.file:
+        path: "{{ app_dir }}/{{ item }}"
+        state: directory
+        mode: "0750"
+      loop: [conf, logs, backup]
+
+    - name: Формирование файла параметров окружения
+      ansible.builtin.copy:
+        dest: "{{ app_dir }}/conf/advisor.env"
+        content: |
+          INSTANCE_ID={{ inventory_hostname }}
+          API_PORT={{ api_port }}
+          LOG_LEVEL=INFO
+        mode: "0640"
+
+    - name: Проверка наличия файла окружения
+      ansible.builtin.stat:
+        path: "{{ app_dir }}/conf/advisor.env"
+      register: env_file
+
+    - name: Контроль результата
+      ansible.builtin.assert:
+        that: env_file.stat.exists
+        success_msg: "Узел {{ inventory_hostname }} подготовлен"
