@@ -1,0 +1,37 @@
+{
+  "requirement": {
+    "project_code": "PRJ-2026-014",
+    "workload": "database",
+    "vcpu": 48,
+    "ram_gb": 384,
+    "storage_tb": 8.0,
+    "nodes": 2,
+    "high_availability": true,
+    "import_substitution": true,
+    "budget_rub": 7000000,
+    "rack_power_limit_w": 2000,
+    "load_factor": 0.7
+  },
+  "catalog": [
+    {"code": "SRV-A", "title": "Сервер 2U, 2x16 ядер, 512 ГБ", "cpu_cores": 32, "ram_gb": 512,
+     "storage_tb": 9.6, "raid": "RAID10", "psu_count": 2, "psu_rated_w": 800, "psu_class": "Platinum",
+     "price_rub": 2900000, "in_registry": true,
+     "components_w": {"cpu": 410, "ram": 80, "disks": 72, "board_fans": 90, "nic": 25}},
+    {"code": "SRV-B", "title": "Сервер 2U, 2x24 ядра, 768 ГБ", "cpu_cores": 48, "ram_gb": 768,
+     "storage_tb": 12.0, "raid": "RAID6", "psu_count": 2, "psu_rated_w": 1200, "psu_class": "Titanium",
+     "price_rub": 3400000, "in_registry": true,
+     "components_w": {"cpu": 500, "ram": 120, "disks": 96, "board_fans": 110, "nic": 25}},
+    {"code": "SRV-C", "title": "Сервер 1U, 1x32 ядра, 384 ГБ", "cpu_cores": 32, "ram_gb": 384,
+     "storage_tb": 7.2, "raid": "RAID5", "psu_count": 2, "psu_rated_w": 800, "psu_class": "Gold",
+     "price_rub": 1900000, "in_registry": true,
+     "components_w": {"cpu": 280, "ram": 60, "disks": 54, "board_fans": 70, "nic": 20}},
+    {"code": "SRV-D", "title": "Сервер 2U зарубежный, 2x28 ядер", "cpu_cores": 56, "ram_gb": 1024,
+     "storage_tb": 15.0, "raid": "RAID10", "psu_count": 2, "psu_rated_w": 1100, "psu_class": "Platinum",
+     "price_rub": 3100000, "in_registry": false,
+     "components_w": {"cpu": 540, "ram": 160, "disks": 110, "board_fans": 120, "nic": 25}},
+    {"code": "SRV-E", "title": "Сервер начального уровня, 1x16 ядер", "cpu_cores": 16, "ram_gb": 256,
+     "storage_tb": 4.0, "raid": "RAID1", "psu_count": 1, "psu_rated_w": 550, "psu_class": "Gold",
+     "price_rub": 950000, "in_registry": true,
+     "components_w": {"cpu": 150, "ram": 40, "disks": 20, "board_fans": 45, "nic": 10}}
+  ]
+}
